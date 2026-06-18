@@ -1,0 +1,26 @@
+{
+  "skill_name": "md-to-pdf",
+  "evals": [
+    {
+      "id": 0,
+      "name": "roadmap-to-exec-pdf",
+      "prompt": "I've got a markdown roadmap at roadmap.md — can you make it into a presentable PDF I can send to my CEO?",
+      "expected_output": "A roadmap.pdf (and roadmap.html) generated via the skill's script, with the bundled theme applied: accent masthead, styled tables, callout blockquotes. Agent verifies the result (page count / screenshot).",
+      "files": ["roadmap.md"]
+    },
+    {
+      "id": 1,
+      "name": "casual-shareable",
+      "prompt": "turn meeting-notes.md into a nice shareable document",
+      "expected_output": "meeting-notes.html + .pdf produced by the skill. Triggers even though the user said 'document' not 'PDF' and didn't name the skill.",
+      "files": ["meeting-notes.md"]
+    },
+    {
+      "id": 2,
+      "name": "accent-override",
+      "prompt": "export this spec (spec.md) to PDF and use our brand blue (#1d4ed8) as the accent",
+      "expected_output": "spec.pdf with --accent #1d4ed8 threaded through masthead/links/callouts. Agent uses the script's accent flag rather than hand-editing CSS.",
+      "files": ["spec.md"]
+    }
+  ]
+}

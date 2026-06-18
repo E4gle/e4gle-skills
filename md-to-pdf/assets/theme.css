@@ -1,0 +1,206 @@
+/* ===========================================================================
+   md-to-pdf — default "editorial" theme
+   Print-first stylesheet for turning Markdown into a credible, leadership-
+   facing PDF. Values are grounded in production design systems (IBM Carbon,
+   Stripe, Notion) via the design research in references/design-notes.md.
+
+   Themeable: override --accent (and optionally --accent-deep) by injecting a
+   :root block AFTER this file, or pass --accent to md_to_pdf.py.
+   =========================================================================== */
+
+@import url('https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap');
+
+:root {
+  /* Brand accent — the single color that carries the document. Override me. */
+  --accent:       #0d5b56;   /* deep petrol/teal — credible, non-cliché */
+  --accent-deep:  #093f3b;
+
+  /* 3-tier text hierarchy (grounded: primary/secondary/tertiary) */
+  --ink:          #1a1d24;   /* tier 1 — titles, strong text */
+  --ink-body:     #33373d;   /* body — slightly lifted off pure black for paper */
+  --ink-soft:     #5c636b;   /* tier 2 — secondary */
+  --ink-faint:    #868d96;   /* tier 3 — captions, metadata */
+
+  /* Warm neutral surfaces (Notion-style "quality paper") */
+  --paper:        #ffffff;
+  --surface:      #f6f5f3;   /* section/alt background — separation without borders */
+  --line:         #e6e2da;   /* "whisper" border */
+  --line-soft:    #efece6;
+
+  /* Semantic — always pair with a label/icon, never color alone (print + a11y) */
+  --ok:    #2f7d4f;  --ok-bg:   #e8f1ec;
+  --warn:  #b26a0f;  --warn-bg: #f7efe2;
+  --err:   #c0392b;  --err-bg:  #f8eae8;
+
+  /* Type scale — pick only from 12/14/16/20/24/30/36 */
+  --t-caption: 12px;
+  --t-small:   14px;
+  --t-body:    16px;
+  --t-h4:      18px;
+  --t-h3:      22px;
+  --t-h2:      28px;
+  --t-h1:      40px;
+
+  --font-display: 'Fraunces', Georgia, 'Times New Roman', serif;
+  --font-body:    'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --font-mono:    'IBM Plex Mono', 'SF Mono', Menlo, Consolas, monospace;
+}
+
+* { box-sizing: border-box; }
+
+html {
+  -webkit-print-color-adjust: exact;   /* keep accent/table fills in the PDF */
+  print-color-adjust: exact;
+}
+
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink-body);
+  font-family: var(--font-body);
+  font-size: var(--t-body);
+  line-height: 1.5;                    /* grounded: body 1.5 */
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Content frame: generous chrome around dense content.
+   On screen it's centered & padded; in print the @page margin takes over. */
+.doc {
+  max-width: 920px;
+  margin: 0 auto;
+  padding: 56px 64px 80px;
+}
+
+/* ---- Headings: scale + "margin-top is 2x margin-bottom" rhythm ---------- */
+h1, h2, h3, h4 { color: var(--ink); font-family: var(--font-display); }
+
+h1 {
+  font-size: var(--t-h1);
+  font-weight: 600;
+  line-height: 1.05;
+  letter-spacing: -0.015em;
+  margin: 0 0 8px;
+  padding-bottom: 18px;
+  border-bottom: 3px solid var(--accent);   /* masthead rule */
+}
+h2 {
+  font-size: var(--t-h2);
+  font-weight: 600;
+  line-height: 1.15;
+  letter-spacing: -0.01em;
+  margin: 48px 0 16px;                       /* 48 top / 16 bottom = 3:1 */
+}
+h3 {
+  font-size: var(--t-h3);
+  font-weight: 600;
+  line-height: 1.3;
+  margin: 32px 0 12px;
+}
+h4 {
+  font-size: var(--t-h4);
+  font-weight: 600;
+  line-height: 1.35;
+  margin: 24px 0 8px;
+  color: var(--ink-soft);
+}
+
+/* ---- Prose: constrain measure to ~65ch for readability ------------------ */
+p, ul, ol { margin: 0 0 14px; max-width: 68ch; }
+li { margin: 0 0 5px; }
+li > ul, li > ol { margin: 5px 0 5px; }
+
+strong { font-weight: 600; color: var(--ink); }
+em { color: var(--ink-soft); }
+
+a { color: var(--accent-deep); text-decoration: none; border-bottom: 1px solid var(--line); }
+
+/* First H1 acts as the document title; the paragraph right after it reads
+   as a subtitle/lede if you want — author it as *italic* in the markdown. */
+
+/* ---- Blockquote = callout: 4px left accent border, no full box ---------- */
+blockquote {
+  margin: 18px 0;
+  padding: 12px 20px;
+  border-left: 4px solid var(--accent);
+  background: var(--surface);
+  color: var(--ink-soft);
+  border-radius: 0 6px 6px 0;
+}
+blockquote p { margin: 0; max-width: none; }
+blockquote strong { color: var(--accent-deep); }
+
+/* ---- Code -------------------------------------------------------------- */
+code {
+  font-family: var(--font-mono);
+  font-size: 0.86em;
+  background: var(--line-soft);
+  padding: 1px 5px;
+  border-radius: 4px;
+  color: var(--accent-deep);
+}
+pre {
+  font-family: var(--font-mono);
+  font-size: 12.5px;
+  line-height: 1.55;
+  background: #1c2024;
+  color: #e6e2da;
+  padding: 16px 18px;
+  border-radius: 8px;
+  overflow-x: auto;
+  margin: 16px 0;
+}
+pre code { background: none; padding: 0; color: inherit; font-size: inherit; }
+
+/* ---- Tables: structured-data look; repeat header across pages ---------- */
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 16px 0;
+  font-size: var(--t-small);            /* 14px — tables can be denser than prose */
+}
+thead { display: table-header-group; }  /* repeat header row on every page */
+th {
+  background: var(--surface);
+  text-align: left;
+  font-weight: 600;
+  font-size: var(--t-caption);          /* 12px uppercase label */
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--ink-faint);
+  padding: 10px 14px;
+  border-bottom: 2px solid var(--line);
+}
+td {
+  padding: 10px 14px;
+  vertical-align: top;
+  line-height: 1.45;
+  border-bottom: 1px solid var(--line-soft);   /* single separator, no zebra */
+  color: var(--ink-body);
+}
+tbody tr:last-child td { border-bottom: none; }
+
+/* ---- Rules, images, misc ----------------------------------------------- */
+hr { border: none; border-top: 1px solid var(--line); margin: 36px 0; }
+img { max-width: 100%; height: auto; border-radius: 6px; }
+
+.doc > *:first-child { margin-top: 0; }
+
+/* ---- Print --------------------------------------------------------------
+   Letter by default; pass --page a4 to switch. Margins live here.
+   break-inside avoidance keeps rows/blocks from splitting mid-element;
+   thead repetition (above) handles multi-page tables.                      */
+@page { size: Letter; margin: 14mm 13mm; }
+
+@media print {
+  body { font-size: 11px; }
+  .doc { max-width: none; margin: 0; padding: 0; }
+  h1 { font-size: 30px; }
+  h2 { font-size: 21px; margin-top: 28px; break-after: avoid; }
+  h3 { font-size: 16px; break-after: avoid; }
+  h4 { break-after: avoid; }
+  tr, blockquote, pre, img, figure { break-inside: avoid; }
+  p, li { max-width: none; }            /* page margin sets measure in print */
+  a { color: var(--accent-deep); border-bottom: none; }
+  pre { font-size: 10px; }
+  table { font-size: 10px; }
+}
